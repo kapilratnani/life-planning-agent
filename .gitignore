@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.env
+.venv/
+
+# Environment Variables
+.env
+config/secrets.env
+
+# Database
+*.db
+*.sqlite3
+life_planner.db
+
+# Secrets and Credentials
+credentials.json
+token.pickle
+client_secret.json
+
+# Logs
+*.log
+
+# Electron / Node
+node_modules/
+electron-app/node_modules/
+electron-app/dist/
+electron-app/out/
+electron-app/.cache/
+
+# OS Specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

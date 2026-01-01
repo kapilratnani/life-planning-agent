@@ -1,0 +1,15 @@
+llm:
+  model: "nex-agi/deepseek-v3.1-nex-n1:free"
+  base_url: "https://openrouter.ai/api/v1" # Can be changed for other providers
+  temperature: 0.7
+
+calendar:
+  calendar_id: "primary"  # Default to primary calendar
+  timezone: "UTC"         # Should be updated during bootstrap
+
+user_profile:
+  name: ""
+  working_hours:
+    start: "09:00"
+    end: "17:00"
+  rest_days: []
