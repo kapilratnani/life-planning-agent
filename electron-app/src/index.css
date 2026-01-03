@@ -44,4 +44,22 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Ensure input text is readable with good contrast */
+  input[type="text"],
+  input[type="date"],
+  input[type="password"],
+  input[type="url"],
+  input[type="number"],
+  input[type="email"],
+  textarea,
+  select {
+    color: #111827 !important; /* gray-900 */
+  }
+
+  /* Placeholder text should be lighter but still readable */
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af !important; /* gray-400 */
+  }
 }

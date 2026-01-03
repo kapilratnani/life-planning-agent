@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Terminal, Plus, Play, Calendar as CalIcon, CheckCircle, XCircle, Clock } from 'lucide-react';
+import BootstrapWizard from './BootstrapWizard';
 
 const API_URL = 'http://localhost:8000';
 
@@ -13,12 +14,41 @@ function App() {
     const [proposedPlan, setProposedPlan] = useState(null);
     const [loading, setLoading] = useState(false);
     const [connected, setConnected] = useState(false);
+    const [bootstrapComplete, setBootstrapComplete] = useState(null); // null = checking, true/false = status
+    const [checkingBootstrap, setCheckingBootstrap] = useState(true);
 
     useEffect(() => {
-        fetchGoals();
-        fetchProfile();
-        checkConnection();
+        checkBootstrapStatus();
     }, []);
+
+    useEffect(() => {
+        if (bootstrapComplete) {
+            fetchGoals();
+            fetchProfile();
+            checkConnection();
+        }
+    }, [bootstrapComplete]);
+
+    const checkBootstrapStatus = async () => {
+        try {
+            const res = await axios.get(`${API_URL}/bootstrap/status`);
+            setBootstrapComplete(res.data.complete);
+            if (res.data.profile) {
+                setProfile(res.data.profile);
+            }
+        } catch (e) {
+            console.error('Error checking bootstrap status:', e);
+            // Assume not complete if error
+            setBootstrapComplete(false);
+        } finally {
+            setCheckingBootstrap(false);
+        }
+    };
+
+    const handleBootstrapComplete = () => {
+        setBootstrapComplete(true);
+        setCheckingBootstrap(false);
+    };
 
     const checkConnection = async () => {
         try {
@@ -99,6 +129,24 @@ function App() {
         }
     };
 
+    // Show loading while checking bootstrap status
+    if (checkingBootstrap) {
+        return (
+            <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
+                <div className="text-center">
+                    <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+                    <p className="text-gray-600">Loading...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // Show bootstrap wizard if not complete
+    if (!bootstrapComplete) {
+        return <BootstrapWizard onComplete={handleBootstrapComplete} />;
+    }
+
+    // Show main app
     return (
         <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground flex overflow-hidden">
 

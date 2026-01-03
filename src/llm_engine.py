@@ -8,10 +8,10 @@ class LLMEngine:
         # Assuming API key is set in environment or we can pass it here
         # For now, default to looking for env var OPENAI_API_KEY
         self.client = OpenAI(
-            api_key=os.environ.get("OPENAI_API_KEY"),
-            base_url=self.config.get('llm', {}).get('base_url', 'https://api.openai.com/v1')
+            api_key=os.environ.get("AI_API_KEY"),
+            base_url=os.environ.get("AI_BASE_URL")
         )
-        self.model = self.config.get('llm', {}).get('model', 'gpt-4-turbo-preview')
+        self.model = os.environ.get("AI_MODEL")
 
     def _load_config(self, path):
         try:
